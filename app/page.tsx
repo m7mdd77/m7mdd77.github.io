@@ -1,204 +1,234 @@
 const Arrow = () => <span aria-hidden="true">↗</span>;
 
+const proofPoints = [
+  { value: "05", label: "public automation repos" },
+  { value: "354", label: "verified stock LP pools" },
+  { value: "1,140", label: "security artifacts indexed" },
+  { value: "01", label: "verified mainnet contract" },
+];
+
 const projects = [
   {
-    index: "01",
-    status: "LIVE PRODUCT",
-    title: "Marketplace for productive families",
+    number: "01",
+    type: "Product / Bahrain",
+    title: "A marketplace built around local sellers.",
     description:
-      "A bilingual marketplace built for Bahrain, connecting local sellers, customers, drivers, and operators through one shared order flow.",
-    proof: "Next.js · Supabase · RLS · Multi-store checkout",
+      "A bilingual, multi-vendor marketplace for Bahrain’s productive families—covering discovery, multi-store checkout, fulfilment, driver operations, and administration.",
+    result: "Live product",
+    stack: ["Next.js", "Supabase", "RLS", "Bilingual UX"],
     href: "https://afya-market.vercel.app/",
-    linkLabel: "Visit the live build",
-    tone: "coral",
+    link: "Visit the live build",
+    accent: "orange",
   },
   {
-    index: "02",
-    status: "LIVE ON MONAD",
-    title: "Daman — escrow for real-world deals",
+    number: "02",
+    type: "Protocol / Monad",
+    title: "Escrow for deals that start in DMs.",
     description:
-      "A non-custodial escrow flow for deals that begin in chat. The buyer locks payment, inspects the item, then releases funds at handoff.",
-    proof: "Solidity · React · Viem · Verified contract",
+      "Daman lets a buyer lock payment, inspect the item in person, and release funds at handoff. No admin custody, no database, and a fully matched mainnet contract.",
+    result: "Live on mainnet",
+    stack: ["Solidity", "Viem", "React", "Hardhat"],
     href: "https://daman-nine.vercel.app/",
-    linkLabel: "Open Daman",
-    tone: "blue",
+    link: "Open Daman",
+    accent: "blue",
   },
   {
-    index: "03",
-    status: "OPERATING SYSTEM",
-    title: "Concentrated-liquidity automation",
+    number: "03",
+    type: "Automation / Markets",
+    title: "Liquidity systems that expose their safeguards.",
     description:
-      "A Python system for monitoring and managing cbBTC/USDC positions on Base, with explicit transaction safeguards and operational alerts.",
-    proof: "Python · Base · Aerodrome · Risk controls",
-    href: "https://github.com/m7mdd77",
-    linkLabel: "View my GitHub",
-    tone: "lime",
+      "A family of concentrated-liquidity tools across Base, Monad, and Robinhood Chain—with explicit gas reserves, simulation gates, price-impact limits, and operational alerts.",
+    result: "5 public repositories",
+    stack: ["Python", "Uniswap V3/V4", "Aerodrome", "PancakeSwap"],
+    href: "https://github.com/m7mdd77?tab=repositories&q=bot",
+    link: "See the automation work",
+    accent: "acid",
   },
   {
-    index: "04",
-    status: "SECURITY RESEARCH",
-    title: "Public audit intelligence corpus",
+    number: "04",
+    type: "Research / Security",
+    title: "Public findings turned into testable hypotheses.",
     description:
-      "A source-linked knowledge base that turns 1,140 public security artifacts into reusable testing hypotheses for smart contracts, APIs, and mobile systems.",
-    proof: "1,140 artifacts · Reproducible retrieval · Evidence-first",
+      "A reproducible, source-linked corpus built to help investigate smart-contract, API, and mobile risks without borrowing conclusions from someone else’s report.",
+    result: "1,140 indexed artifacts",
+    stack: ["Evidence retrieval", "Smart contracts", "Web/API", "Mobile"],
     href: "https://github.com/m7mdd77",
-    linkLabel: "Explore the work",
-    tone: "violet",
+    link: "View my GitHub",
+    accent: "violet",
   },
 ];
 
 const principles = [
-  {
-    number: "01",
-    title: "Make the risk visible.",
-    text: "I start by finding the assumptions that can lose money, leak data, or break the user journey.",
-  },
-  {
-    number: "02",
-    title: "Build the smallest real proof.",
-    text: "Working software beats a polished idea. I ship a testable path, then strengthen it with evidence.",
-  },
-  {
-    number: "03",
-    title: "Keep humans in control.",
-    text: "Automation should reduce noise without hiding decisions, safeguards, or failure states.",
-  },
+  ["01", "Ship the proof", "A working path reveals more than a perfect deck. I build the smallest real version, then make it earn confidence."],
+  ["02", "Name the failure", "Risk becomes manageable when it is visible. I document limits, unsafe states, and the assumptions holding a system together."],
+  ["03", "Keep control human", "Automation should reduce repetition—not hide decisions, credentials, transaction boundaries, or the reason something failed."],
 ];
 
 export default function Home() {
   return (
-    <main>
+    <main id="top">
       <a className="skip-link" href="#work">Skip to selected work</a>
 
       <header className="site-header shell">
         <a className="wordmark" href="#top" aria-label="Mohammed, home">
-          M<span>/</span>77
+          M<span>:</span>77
         </a>
         <nav aria-label="Main navigation">
           <a href="#work">Work</a>
+          <a href="#signal">Latest</a>
           <a href="#about">About</a>
-          <a href="#contact">Contact</a>
         </nav>
-        <div className="availability"><i aria-hidden="true" /> Bahrain · UTC+3</div>
+        <a className="header-link" href="https://github.com/m7mdd77" target="_blank" rel="noreferrer">
+          GitHub <Arrow />
+        </a>
       </header>
 
-      <section className="hero shell" id="top">
-        <div className="eyebrow"><span>Security researcher</span><span>AI builder</span><span>Web3 systems</span></div>
-        <h1>I build systems.<br />Then I try to <em>break them.</em></h1>
-        <div className="hero-bottom">
+      <section className="hero shell">
+        <div className="hero-copy">
+          <div className="status-line"><i aria-hidden="true" /> Bahrain · Building now</div>
+          <h1>I build the<br /><em>useful part.</em><br />Then test the rest.</h1>
           <p>
-            I&apos;m Mohammed, a Bahrain-based builder working across security,
-            AI, and on-chain automation. I turn rough ideas into working,
-            testable products—with the failure modes out in the open.
+            I’m Mohammed—a security researcher and AI builder working across
+            products, smart contracts, and real-world automation.
           </p>
-          <a className="round-link" href="#work" aria-label="See selected work">
-            <span>See the work</span><b aria-hidden="true">↓</b>
-          </a>
         </div>
-        <div className="signal-line" aria-hidden="true">
-          <span /><span /><span /><span /><span /><span /><span /><span /><span />
-        </div>
+
+        <aside className="hero-console" aria-label="Current areas of work">
+          <div className="console-head"><span>BUILD LOG / 2026</span><span>UTC+3</span></div>
+          <div className="console-orbit" aria-hidden="true"><span>M</span></div>
+          <div className="console-list">
+            <div><span>01</span><p>Security research</p><b>ACTIVE</b></div>
+            <div><span>02</span><p>AI-assisted products</p><b>ACTIVE</b></div>
+            <div><span>03</span><p>On-chain automation</p><b>ACTIVE</b></div>
+          </div>
+        </aside>
       </section>
 
-      <section className="statement">
-        <div className="shell statement-grid">
-          <p className="section-kicker">What I do</p>
-          <p className="large-copy">
-            From marketplace infrastructure to smart contracts and liquidity
-            bots, I work where <strong>product thinking</strong> meets
-            <strong> adversarial thinking.</strong>
-          </p>
+      <section className="proof-strip" aria-label="Portfolio evidence">
+        <div className="shell proof-grid">
+          {proofPoints.map((item) => (
+            <div key={item.label}>
+              <strong>{item.value}</strong>
+              <span>{item.label}</span>
+            </div>
+          ))}
         </div>
       </section>
 
       <section className="work shell" id="work">
-        <div className="section-heading">
-          <div>
-            <p className="section-kicker">Selected evidence</p>
-            <h2>Things I&apos;ve built.</h2>
-          </div>
-          <p>Real products, operating systems, and research—not concept art.</p>
+        <div className="section-intro">
+          <p className="section-kicker">Selected work</p>
+          <h2>Built, tested,<br />and explainable.</h2>
+          <p>The strongest work here has a live product, public source, verifiable deployment, or reproducible evidence behind it.</p>
         </div>
 
-        <div className="project-list">
+        <div className="project-grid">
           {projects.map((project) => (
-            <article className={`project-card ${project.tone}`} key={project.index}>
-              <div className="project-index">{project.index}</div>
-              <div className="project-content">
-                <div className="project-status"><i aria-hidden="true" />{project.status}</div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <div className="project-proof">{project.proof}</div>
+            <article className={`project-card ${project.accent}`} key={project.number}>
+              <div className="project-top">
+                <span>{project.number}</span>
+                <span>{project.type}</span>
               </div>
-              <a href={project.href} target="_blank" rel="noreferrer" aria-label={`${project.linkLabel} (opens in a new tab)`}>
-                <span>{project.linkLabel}</span><Arrow />
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <div className="project-result"><i aria-hidden="true" />{project.result}</div>
+              <div className="tags">
+                {project.stack.map((item) => <span key={item}>{item}</span>)}
+              </div>
+              <a href={project.href} target="_blank" rel="noreferrer" aria-label={`${project.link} (opens in a new tab)`}>
+                {project.link} <Arrow />
               </a>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="method" id="about">
-        <div className="shell">
-          <div className="section-heading light">
-            <div>
-              <p className="section-kicker">How I work</p>
-              <h2>Curious. Practical.<br />Slightly suspicious.</h2>
+      <section className="latest" id="signal">
+        <div className="shell latest-grid">
+          <div className="latest-label">
+            <p className="section-kicker">Latest signal</p>
+            <div className="pulse-mark" aria-hidden="true"><span /></div>
+            <p>August 2026<br />Open-source contribution</p>
+          </div>
+          <div className="latest-copy">
+            <span className="signal-chip">SIGNED · PUBLIC · REPRODUCIBLE</span>
+            <h2>A JavaScript reference client for Technocore’s signed lane.</h2>
+            <p>
+              I built a dependency-free implementation of the pieces that are
+              easy to get subtly wrong: Ed25519 identities, canonical payloads,
+              Unicode handling, signatures, and long-poll reads. The contribution
+              includes an immutable Git revision, a DID-signed proof, and public
+              upstream issue and review work.
+            </p>
+            <div className="latest-proof">
+              <span><b>01</b> signed contribution proof</span>
+              <span><b>03</b> upstream issue / PR touchpoints</span>
+              <span><b>00</b> runtime dependencies</span>
             </div>
-            <p>Good systems are useful on a normal day and understandable on a bad one.</p>
-          </div>
-          <div className="principles">
-            {principles.map((principle) => (
-              <article key={principle.number}>
-                <span>{principle.number}</span>
-                <h3>{principle.title}</h3>
-                <p>{principle.text}</p>
-              </article>
-            ))}
+            <a href="https://github.com/m7mdd77/flop-technocore-agent" target="_blank" rel="noreferrer">
+              Inspect the repository <Arrow />
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="about shell">
-        <div className="about-label">
-          <span className="portrait-mark" aria-hidden="true">M</span>
-          <p>Bahrain<br />26.07° N, 50.55° E</p>
+      <section className="method shell" id="about">
+        <div className="section-intro compact">
+          <p className="section-kicker">Operating principles</p>
+          <h2>How I work<br />when it matters.</h2>
         </div>
-        <div className="about-copy">
-          <p className="section-kicker">A little context</p>
-          <h2>I learn by shipping.</h2>
-          <p>
-            My work moves between product development and security research.
-            One week I&apos;m tightening a marketplace order flow; the next I&apos;m
-            tracing edge cases in a smart contract or automating a repetitive
-            operational job.
-          </p>
-          <p>
-            I use AI as a serious working tool—not a substitute for judgment.
-            The goal is simple: build faster, verify harder, and leave behind
-            something that actually works.
-          </p>
-          <div className="tool-row" aria-label="Areas of practice">
-            <span>TypeScript</span><span>Python</span><span>Solidity</span>
-            <span>Next.js</span><span>Supabase</span><span>AI workflows</span>
+        <div className="principles">
+          {principles.map(([number, title, text]) => (
+            <article key={number}>
+              <span>{number}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="about-band">
+        <div className="shell about-grid">
+          <div className="identity-card" aria-hidden="true">
+            <span>M</span><small>26.07° N<br />50.55° E</small>
+          </div>
+          <div className="about-copy">
+            <p className="section-kicker">About Mohammed</p>
+            <h2>Builder’s speed.<br />Researcher’s doubt.</h2>
+            <p>
+              I learn by shipping, but I don’t confuse speed with certainty.
+              My work moves between product development and security research:
+              designing the user journey, tracing the failure path, and making
+              both understandable.
+            </p>
+            <p>
+              AI is part of how I work—not a substitute for judgment. I use it
+              to explore faster, automate repetition, and spend more time on the
+              decisions that still need a human.
+            </p>
+            <div className="stack-row">
+              <span>TypeScript</span><span>Python</span><span>Solidity</span>
+              <span>Next.js</span><span>Supabase</span><span>AI workflows</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="contact" id="contact">
+      <section className="contact">
         <div className="shell contact-inner">
           <p className="section-kicker">Open channel</p>
-          <h2>Have a difficult idea?</h2>
-          <p>Let&apos;s turn it into something we can test.</p>
+          <h2>Bring me the<br /><em>difficult part.</em></h2>
+          <p>If it needs building, testing, or both—we’ll have something to talk about.</p>
           <a href="https://github.com/m7mdd77" target="_blank" rel="noreferrer">
-            Find me on GitHub <Arrow />
+            Start on GitHub <Arrow />
           </a>
         </div>
       </section>
 
       <footer className="site-footer shell">
-        <p>© {new Date().getFullYear()} Mohammed</p>
-        <p>Designed around proof, not hype.</p>
+        <p>© {new Date().getFullYear()} Mohammed · Bahrain</p>
+        <p>Evidence over theatre.</p>
         <a href="#top">Back to top ↑</a>
       </footer>
     </main>

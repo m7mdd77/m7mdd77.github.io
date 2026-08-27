@@ -19,12 +19,13 @@ test("server-renders Mohammed's portfolio and metadata", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Mohammed — Security Researcher &amp; AI Builder<\/title>/i);
-  assert.match(html, /I build systems/);
-  assert.match(html, /Then I try to/);
-  assert.match(html, /Marketplace for productive families/);
-  assert.match(html, /Daman — escrow for real-world deals/);
-  assert.match(html, /Public audit intelligence corpus/);
+  assert.match(html, /<title>Mohammed — Builder, Security Researcher, AI Practitioner<\/title>/i);
+  assert.match(html, /I build the/);
+  assert.match(html, /Then test the rest/);
+  assert.match(html, /marketplace built around local sellers/i);
+  assert.match(html, /Escrow for deals that start in DMs/);
+  assert.match(html, /JavaScript reference client for Technocore/);
+  assert.match(html, /1,140/);
   assert.match(html, /https:\/\/github\.com\/m7mdd77/);
   assert.doesNotMatch(html, /codex-preview|SkeletonPreview|Your site is taking shape/i);
 });
@@ -37,5 +38,6 @@ test("renders accessible navigation and project destinations", async () => {
   assert.match(html, /<nav aria-label="Main navigation">/);
   assert.match(html, /href="https:\/\/afya-market\.vercel\.app\/"/);
   assert.match(html, /href="https:\/\/daman-nine\.vercel\.app\/"/);
+  assert.match(html, /href="https:\/\/github\.com\/m7mdd77\/flop-technocore-agent"/);
   assert.match(html, /rel="noreferrer"/);
 });
