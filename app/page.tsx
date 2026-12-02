@@ -32,8 +32,6 @@ export default function Home() {
 
       <section className="wrap hero">
         <div className="hero-copy">
-          <p className="eyebrow">Bahrain Polytechnic · Cybersecurity</p>
-
           <h1>
             Mohammed
             <br />
