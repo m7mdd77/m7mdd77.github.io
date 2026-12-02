@@ -19,13 +19,13 @@ test("server-renders Mohammed's portfolio and metadata", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Mohammed — Builder, Security Researcher, AI Practitioner<\/title>/i);
-  assert.match(html, /I build the/);
-  assert.match(html, /Then test the rest/);
-  assert.match(html, /marketplace built around local sellers/i);
-  assert.match(html, /Escrow for deals that start in DMs/);
-  assert.match(html, /JavaScript reference client for Technocore/);
-  assert.match(html, /1,140/);
+  assert.match(html, /<title>Mohammed Saleh — Cybersecurity Student (?:&amp;|&) Builder<\/title>/i);
+  assert.match(html, /Cybersecurity student at Bahrain Polytechnic/);
+  assert.match(html, /Liquidity tools/);
+  assert.match(html, /<h3>LP Dashboard<\/h3>/);
+  assert.match(html, /href="https:\/\/github\.com\/m7mdd77#selected-work"/);
+  assert.match(html, /A security reference library/);
+  assert.match(html, /UT Austin InfoSec/);
   assert.match(html, /https:\/\/github\.com\/m7mdd77/);
   assert.doesNotMatch(html, /codex-preview|SkeletonPreview|Your site is taking shape/i);
 });
@@ -35,9 +35,11 @@ test("renders accessible navigation and project destinations", async () => {
   const html = await response.text();
 
   assert.match(html, /href="#work">Skip to selected work/);
-  assert.match(html, /<nav aria-label="Main navigation">/);
-  assert.match(html, /href="https:\/\/afya-market\.vercel\.app\/"/);
-  assert.match(html, /href="https:\/\/daman-nine\.vercel\.app\/"/);
-  assert.match(html, /href="https:\/\/github\.com\/m7mdd77\/flop-technocore-agent"/);
+  assert.match(html, /<nav\b[^>]*\baria-label="Main navigation"[^>]*>/);
+  for (const id of ["work", "about", "contact"]) {
+    assert.match(html, new RegExp('href="#' + id + '"'));
+    assert.match(html, new RegExp('id="' + id + '"'));
+  }
+  assert.doesNotMatch(html, /afya-market|productive-families-marketplace|\bdaman\b/i);
   assert.match(html, /rel="noreferrer"/);
 });

@@ -2,26 +2,24 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mohammed-builds.choggyacc.chatgpt.site"),
-  title: "Mohammed — Builder, Security Researcher, AI Practitioner",
+  metadataBase: new URL("https://m7mdd77.github.io"),
+  title: "Mohammed Saleh — Cybersecurity Student & Builder",
   description:
-    "Bahrain-based builder creating useful products, security research, smart contracts, and evidence-backed automation.",
+    "Mohammed Saleh’s project index and field notes on web products, security and automation in Bahrain.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
   },
   openGraph: {
-    title: "Mohammed — I build the useful part, then test the rest.",
+    title: "Mohammed Saleh — Selected Work",
     description:
       "Products, security research, smart contracts, and automation from Bahrain.",
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Mohammed — Security Researcher and AI Builder" }],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Mohammed — Builder & Security Researcher",
+    card: "summary",
+    title: "Mohammed Saleh — Cybersecurity Student & Builder",
     description: "Products, security research, smart contracts, and automation from Bahrain.",
-    images: ["/og.png"],
   },
 };
 
