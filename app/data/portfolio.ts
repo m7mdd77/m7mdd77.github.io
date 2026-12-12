@@ -67,19 +67,6 @@ export const PROJECTS: ProjectItem[] = [
       href: "https://github.com/m7mdd77#selected-work",
     },
   },
-  {
-    id: "security-library",
-    number: "03",
-    categoryLabel: "Security",
-    title: "A security reference library",
-    summary:
-      "Indexed public audit findings for studying smart-contract, API, and mobile risks. Source material, not original disclosures.",
-    stack: ["Audit research", "Web APIs", "Mobile"],
-    primaryLink: {
-      label: "GitHub profile",
-      href: "https://github.com/m7mdd77",
-    },
-  },
 ];
 
 export const DOO_DEMOS: DooDemoItem[] = [

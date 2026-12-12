@@ -24,7 +24,7 @@ test("server-renders Mohammed's portfolio and metadata", async () => {
   assert.match(html, /Liquidity tools/);
   assert.match(html, /<h3>LP Dashboard<\/h3>/);
   assert.match(html, /href="https:\/\/github\.com\/m7mdd77#selected-work"/);
-  assert.match(html, /A security reference library/);
+  assert.doesNotMatch(html, /security-library|security reference library/i);
   assert.match(html, /UT Austin InfoSec/);
   assert.match(html, /https:\/\/github\.com\/m7mdd77/);
   assert.doesNotMatch(html, /codex-preview|SkeletonPreview|Your site is taking shape/i);
